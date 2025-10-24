@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Safari & Travel Guide - Discover Bahawalpur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --brown: #8B4513;
+            --light-brown: #D2B48C;
+            --orange: #FF8C00;
+            --cream: #FFF8DC;
+            --dark-cream: #F5F5DC;
+            --sand: #C2B280;
+            --deep-orange: #FF4500;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--dark-cream) 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--brown) 0%, var(--dark-gold) 100%);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .back-button {
+            background: var(--gold);
+            color: var(--brown);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(139, 69, 19, 0.85), rgba(212, 175, 55, 0.9)), url('https://placehold.co/1920x800/C2B280/FFFFFF?text=Cholistan+Desert+Safari') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Main Content */
+        .desert-travel-container {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--brown);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* Desert Safari Section */
+        .desert-section {
+            background: linear-gradient(135deg, var(--sand) 0%, var(--light-brown) 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desert-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--orange), var(--deep-orange), var(--orange));
+        }
+
+        .safari-activities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-15px) rotateX(3deg);
+            border-color: var(--orange);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .activity-icon {
+            font-size: 3.5rem;
+            color: var(--brown);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .activity-card h4 {
+            font-size: 1.6rem;
+            color: var(--brown);
+            margin-bottom: 1rem;
+        }
+
+        .activity-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-price {
+            color: var(--deep-orange);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .book-btn {
+            background: var(--brown);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .book-btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Travel Guide Section */
+        .travel-guide-section {
+            margin-bottom: 4rem;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .guide-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .guide-header {
+            background: linear-gradient(135deg, var(--brown) 0%, var(--dark-gold) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .guide-header h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .guide-content {
+            padding: 2rem;
+        }
+
+        .transport-list {
+            list-style: none;
+        }
+
+        .transport-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transport-list li:last-child {
+            border-bottom: none;
+        }
+
+        .transport-icon {
+            color: var(--gold);
+            font-size: 1.2rem;
+            background: var(--light-brown);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transport-text h5 {
+            color: var(--brown);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .transport-text p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .weather-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .weather-card {
+            background: var(--cream);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--light-brown);
+        }
+
+        .weather-card i {
+            font-size: 1.5rem;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-card h6 {
+            font-size: 0.9rem;
+            color: var(--brown);
+            margin-bottom: 0.3rem;
+        }
+
+        .weather-card p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Best Time to Visit */
+        .best-time-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .best-time-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .best-time-content h3 {
+            font-size: 2.2rem;
+            color: var(--brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .best-time-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .season-highlight {
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 auto;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animate-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-right {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--brown) 0%, var(--dark-gold) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .safari-activities,
+            .guide-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .desert-section,
+            .best-time-section {
+                padding: 2rem;
+            }
+            
+            .safari-activities,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                margin-top: 70px;
+                height: 50vh;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .activity-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2.5rem;
+            }
+            
+            .activity-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .weather-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-mosque logo-icon"></i>
+                <h1>Discover Bahawalpur</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="food.html">Food</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Cholistan Desert Safari.html">Cholistan desert safari </a></li>
+            </ul>
+            <a href="#" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Cholistan Desert Adventures</h2>
+            <p>Experience the magic of the golden desert and plan your perfect journey</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="desert-travel-container">
+        <!-- Desert Safari Section -->
+        <section class="desert-section animate-left">
+            <h2 class="section-title">Cholistan Desert Safari</h2>
+            <div class="safari-activities">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h4>Desert Jeep Safari</h4>
+                    <p>Thrilling 4x4 adventure through the golden sands of Cholistan Desert, visiting ancient forts and desert villages.</p>
+                    <div class="activity-price"><i class="fas fa-tag"></i> From Rs. 5,000 per person</div>
+                    <a href="#" class="book-btn"><i class="fas fa-calendar-check"></i> Book Tour</a>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-tent"></i>
+                    </div>
+                    <h4>Desert Camping</h4>
+                    <p>Overnight camping under the stars with traditional music, bonfire, and authentic desert cuisine.</p>
+                    <div class="activity-price"><i class="fas fa-tag"></i> From Rs. 3,500 per person</div>
+                    <a href="#" class="book-btn"><i class="fas fa-calendar-check"></i> Book Camp</a>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4>Photography Tours</h4>
+                    <p>Guided photography expeditions to capture stunning desert landscapes, wildlife, and cultural moments.</p>
+                    <div class="activity-price"><i class="fas fa-tag"></i> From Rs. 4,000 per person</div>
+                    <a href="#" class="book-btn"><i class="fas fa-calendar-check"></i> Book Photo Tour</a>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <h4>Jeep Rally Experience</h4>
+                    <p>Witness or participate in the famous Cholistan Jeep Rally, an annual motorsport event attracting international teams.</p>
+                    <div class="activity-price"><i class="fas fa-tag"></i> Spectator: Free</div>
+                    <a href="#" class="book-btn"><i class="fas fa-calendar-check"></i> More Info</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Guide Section -->
+        <section class="travel-guide-section">
+            <h2 class="section-title">Travel Guide</h2>
+            <div class="guide-grid">
+                <div class="guide-card animate-right">
+                    <div class="guide-header">
+                        <h4><i class="fas fa-route"></i> How to Reach</h4>
+                    </div>
+                    <div class="guide-content">
+                        <ul class="transport-list">
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-train"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>By Train</h5>
+                                    <p>Bahawalpur Railway Station connects to major cities like Lahore, Karachi, and Rawalpindi.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-bus"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>By Bus</h5>
+                                    <p>Regular bus services from all major cities with comfortable coaches and affordable fares.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-plane"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>By Air</h5>
+                                    <p>Bahawalpur Airport offers domestic flights from Islamabad and Karachi.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card animate-left">
+                    <div class="guide-header">
+                        <h4><i class="fas fa-sun"></i> Weather & Seasons</h4>
+                    </div>
+                    <div class="guide-content">
+                        <p>Bahawalpur experiences extreme temperatures. Plan your visit according to the season:</p>
+                        <div class="weather-info">
+                            <div class="weather-card">
+                                <i class="fas fa-thermometer-full"></i>
+                                <h6>Summer</h6>
+                                <p>Apr-Sep<br>35°C - 48°C</p>
+                            </div>
+                            <div class="weather-card">
+                                <i class="fas fa-thermometer-half"></i>
+                                <h6>Winter</h6>
+                                <p>Oct-Mar<br>5°C - 25°C</p>
+                            </div>
+                            <div class="weather-card">
+                                <i class="fas fa-tint"></i>
+                                <h6>Monsoon</h6>
+                                <p>Jul-Aug<br>Minimal Rain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card animate-right">
+                    <div class="guide-header">
+                        <h4><i class="fas fa-lightbulb"></i> Travel Tips</h4>
+                    </div>
+                    <div class="guide-content">
+                        <ul class="transport-list">
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-hat-cowboy"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>Desert Essentials</h5>
+                                    <p>Carry sunscreen, hat, sunglasses, and plenty of water for desert visits.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-tshirt"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>Clothing</h5>
+                                    <p>Light cotton clothes in summer, warm layers in winter. Modest dress recommended.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="transport-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="transport-text">
+                                    <h5>Connectivity</h5>
+                                    <p>Mobile network available in city, limited coverage in desert areas.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Time to Visit -->
+        <section class="best-time-section animate-left">
+            <div class="best-time-content">
+                <h3>Best Time to Visit Bahawalpur</h3>
+                <p>The ideal time to explore Bahawalpur and experience the Cholistan Desert is during the winter months from October to March. The weather is pleasant with comfortable temperatures ranging from 10°C to 25°C, perfect for sightseeing, desert safaris, and outdoor activities. This period also coincides with major festivals like the Cholistan Jeep Rally in February and Mela Uch Sharif in April.</p>
+                <div class="season-highlight">
+                    <i class="fas fa-star"></i> Winter Season (October - March) - Perfect for Desert Adventures!
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">Discover Bahawalpur</div>
+            <p>Experience the rich heritage and natural beauty of Pakistan's royal city</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Discover Bahawalpur. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-left, .animate-right').forEach((element, index) => {
+            element.style.animationPlayState = 'paused';
+            element.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(element);
+        });
+
+        // Back button functionality
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.history.back();
+        });
+
+        // Booking button functionality
+        document.querySelectorAll('.book-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Booking functionality will be available soon! For now, please contact our tour operators directly.');
+            });
+        });
+    </script>
+</body>
+</html>
+
